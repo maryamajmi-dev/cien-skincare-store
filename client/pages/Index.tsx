@@ -8,6 +8,33 @@ import { useShop } from "@/context/shop";
 import { bodyCareImage, heroImage, journalPosts, parsleyProducts, radianceProducts, solutionsImage, type Product } from "@/data/catalog";
 import { cn } from "@/lib/utils";
 
+const userVoiceImages = [
+  {
+    src: "https://images.pexels.com/photos/16441669/pexels-photo-16441669.jpeg",
+    alt: "Woman holding a jar of moisturizer during her skincare routine",
+  },
+  {
+    src: "https://images.pexels.com/photos/13139108/pexels-photo-13139108.jpeg",
+    alt: "Hand holding a skincare serum bottle with a dropper",
+  },
+  {
+    src: "https://images.pexels.com/photos/7019477/pexels-photo-7019477.jpeg",
+    alt: "Woman applying a facial treatment at home",
+  },
+  {
+    src: "https://images.pexels.com/photos/4841273/pexels-photo-4841273.jpeg",
+    alt: "Skincare products arranged with natural stones",
+  },
+  {
+    src: "https://images.pexels.com/photos/16069404/pexels-photo-16069404.jpeg",
+    alt: "Sunlight falling across a woman's face",
+  },
+  {
+    src: "https://images.pexels.com/photos/4841464/pexels-photo-4841464.jpeg",
+    alt: "Hand holding a jar of face cream",
+  },
+];
+
 interface ProductSectionProps {
   eyebrow: string;
   title: string;
@@ -108,8 +135,14 @@ export default function Index() {
       <section className="flex flex-col items-center gap-10 bg-sand-200 px-4 py-20">
         <h2 className="font-display text-3xl">User Voice</h2>
         <div className="grid w-full max-w-[774px] grid-cols-2 gap-3 sm:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="aspect-square bg-[lightgray] sm:aspect-auto sm:h-[250px]" />
+          {userVoiceImages.map(({ src, alt }) => (
+            <img
+              key={src}
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className="aspect-square w-full object-cover sm:aspect-auto sm:h-[250px]"
+            />
           ))}
         </div>
         <ArrowLink to="/info/user-voice" variant="outline" className="w-[207px]">More</ArrowLink>
