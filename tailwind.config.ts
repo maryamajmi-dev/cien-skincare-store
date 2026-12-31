@@ -13,7 +13,21 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"Noto Sans"', "Arial", "sans-serif"],
+        display: ["Optima", '"Zapf Humanist 601 BT"', "Belleza", "sans-serif"],
+      },
+      fontSize: {
+        sm: ["14px", { lineHeight: "1.7", letterSpacing: "-0.01em" }],
+        base: ["16px", { lineHeight: "27px" }],
+        "3xl": ["30px", { lineHeight: "40px" }],
+      },
       colors: {
+        sand: {
+          200: "hsl(var(--sand-200))",
+          300: "hsl(var(--sand-300))",
+          400: "hsl(var(--sand-400))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
