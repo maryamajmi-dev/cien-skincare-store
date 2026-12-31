@@ -9,13 +9,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/layout/Layout";
 import { ShopProvider } from "./context/shop";
 import Cart from "./pages/Cart";
+import Shop from "./pages/Shop";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Placeholder from "./pages/Placeholder";
 
 const queryClient = new QueryClient();
 
-const placeholderPaths = ["/shop", "/shop/:id", "/about", "/journal", "/journal/:id", "/stores", "/search", "/account", "/wishlist", "/faq", "/info/:slug"];
+const placeholderPaths = ["/shop/:id", "/about", "/journal", "/journal/:id", "/stores", "/search", "/account", "/wishlist", "/faq", "/info/:slug"];
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -28,6 +29,7 @@ const App = () => (
             <Route element={<Layout />}>
               <Route path="/" element={<Index />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/shop" element={<Shop />} />
               {placeholderPaths.map((path) => (
                 <Route key={path} path={path} element={<Placeholder />} />
               ))}
