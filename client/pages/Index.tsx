@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLink } from "@/components/shop/ArrowLink";
 import { Carousel } from "@/components/shop/Carousel";
@@ -7,6 +8,8 @@ import { HeartIcon } from "@/components/shop/icons";
 import { useShop } from "@/context/shop";
 import { bodyCareImage, heroImage, journalPosts, parsleyProducts, radianceProducts, solutionsImage, type Product } from "@/data/catalog";
 import { cn } from "@/lib/utils";
+
+const heroSlides = [heroImage, solutionsImage, bodyCareImage];
 
 const userVoiceImages = [
   {
@@ -62,11 +65,33 @@ function ProductSection({ eyebrow, title, intro, introWidth, products }: Product
 
 export default function Index() {
   const { saved, toggleSaved } = useShop();
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <>
       <section className="relative flex min-h-[640px] flex-col items-center gap-10 overflow-hidden py-5 text-white lg:min-h-[740px]">
-        <img src={heroImage} alt="CEIN. body and face care collection on a stone ledge" className="absolute inset-0 size-full object-cover object-[62%_bottom] lg:object-center" />
+        {heroSlides.map((image, index) => (
+          <img
+            key={image}
+            src={image}
+            alt=""
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0 size-full object-cover object-[62%_bottom] transition-opacity duration-700 motion-reduce:transition-none lg:object-center",
+              activeSlide === index ? "opacity-100" : "opacity-0",
+            )}
+          />
+        ))}
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-black/50 via-black/25 to-transparent lg:hidden" />
         <div className="relative flex flex-1 flex-col items-start gap-[30px] self-stretch px-6 py-8 sm:px-[60px] lg:justify-center">
           <div className="max-w-[395px] space-y-[15px]">
@@ -76,10 +101,20 @@ export default function Index() {
           </div>
           <ArrowLink to="/shop" variant="inverse">Discover More</ArrowLink>
         </div>
-        <div aria-hidden="true" className="relative flex w-[158px] gap-3">
-          <span className="h-0.5 flex-1 bg-white" />
-          <span className="h-0.5 flex-1 bg-white/50" />
-          <span className="h-0.5 flex-1 bg-white/50" />
+        <div className="relative flex w-[158px] gap-3">
+          {heroSlides.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              aria-label={`Show hero slide ${index + 1}`}
+              aria-pressed={activeSlide === index}
+              onClick={() => setActiveSlide(index)}
+              className={cn(
+                "h-2 flex-1 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+                activeSlide === index ? "bg-white" : "bg-white/50",
+              )}
+            />
+          ))}
         </div>
       </section>
 
