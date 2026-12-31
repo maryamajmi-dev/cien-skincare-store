@@ -9,7 +9,9 @@ export function Layout() {
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );
 
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="flex min-h-screen flex-col">
