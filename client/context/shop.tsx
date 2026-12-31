@@ -24,7 +24,7 @@ const initialCart: CartLine[] = ["reverence-hand-balm", "classic-skin-care-kit"]
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState(initialCart);
   // The design opens with one saved item.
-  const [saved, setSaved] = useState<string[]>(["ultra-hydration-serum"]);
+  const [saved, setSaved] = useState<string[]>(["lucent-facial-concentrate"]);
 
   const addToCart = (product: Product) =>
     setCart((lines) =>

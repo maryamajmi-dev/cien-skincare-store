@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLink } from "@/components/shop/ArrowLink";
 import { ProductCard } from "@/components/shop/ProductCard";
-import { journalPosts, parsleyProducts, radianceProducts } from "@/data/catalog";
+import { allProducts, journalPosts } from "@/data/catalog";
 import { cn } from "@/lib/utils";
 
 const filters = [
@@ -17,43 +17,7 @@ const filters = [
   "Shave",
 ];
 
-const products = [
-  ...parsleyProducts,
-  ...radianceProducts,
-  {
-    id: "ultra-hydration-serum",
-    name: "Ultra Hydration Serum",
-    description: "Moisturising power serum",
-    size: "30 ml",
-    price: 75,
-    image: "https://api.builder.io/api/v1/image/assets/TEMP/7a732e3065139b85a648bd4f3c9f3828e155d207?width=664",
-    badge: "Bestseller",
-  },
-  {
-    id: "cleansing-oil",
-    name: "Cleansing Oil",
-    description: "Liberates the skin of grime and make up",
-    size: "60 ml",
-    price: 45,
-    image: "https://api.builder.io/api/v1/image/assets/TEMP/6567872a4a4fcd7bb7f8e9735bf5af492182b9dc?width=664",
-  },
-  {
-    id: "intense-energizing-serum",
-    name: "Intense Energizing Serum",
-    description: "Power serum for tired and pale skin",
-    size: "60 ml",
-    price: 80,
-    image: "https://api.builder.io/api/v1/image/assets/TEMP/47ce05388adccb73dc8af42fb5187cb88d0c4937?width=664",
-  },
-  {
-    id: "extra-sensitive-calming-serum",
-    name: "Extra Sensitive Calming Serum",
-    description: "Soothing and balancing serum",
-    size: "60 ml",
-    price: 80,
-    image: "https://api.builder.io/api/v1/image/assets/TEMP/209327fc592a0f27f67f0920196b22e0fe950472?width=664",
-  },
-];
+const products = allProducts;
 
 const categoryProducts: Record<string, string[]> = {
   Cleanse: ["micellar-cleansing-water", "cleansing-oil"],
@@ -155,7 +119,7 @@ export default function Shop() {
                 <img src={post.image} alt="" loading="lazy" className="aspect-[1.2] w-full object-cover" />
               </Link>
               <div className="space-y-1.5">
-                <p className="text-[13px] uppercase tracking-[0.02em] text-sand-400">{post.category}</p>
+                <p className="text-[13px] uppercase tracking-[0.02em] text-[#737268]">{post.category}</p>
                 <h3 className="font-bold">{post.title}</h3>
               </div>
               <ArrowLink to={`/journal/${post.id}`}>Read More</ArrowLink>

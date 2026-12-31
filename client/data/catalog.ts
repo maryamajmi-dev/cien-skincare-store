@@ -35,7 +35,14 @@ export const radianceProducts: Product[] = [
   product("classic-skin-care-kit", "Classic Skin Care Kit", "A replenishing ensemble for dry skin", "300 ml", 85, "4ca3db13a19ebed5d0cc892a3b65066cbf24034c"),
 ];
 
-export const allProducts = [...parsleyProducts, ...radianceProducts];
+export const extendedProducts: Product[] = [
+  product("ultra-hydration-serum", "Ultra Hydration Serum", "Moisturising power serum", "30 ml", 75, "47ce05388adccb73dc8af42fb5187cb88d0c4937", "Bestseller"),
+  product("cleansing-oil", "Cleansing Oil", "Liberates the skin of grime and make up", "60 ml", 45, "6567872a4a4fcd7bb7f8e9735bf5af492182b9dc"),
+  product("intense-energizing-serum", "Intense Energizing Serum", "Power serum for tired and pale skin", "60 ml", 80, "47ce05388adccb73dc8af42fb5187cb88d0c4937"),
+  product("extra-sensitive-calming-serum", "Extra Sensitive Calming Serum", "Soothing and balancing serum", "60 ml", 80, "209327fc592a0f27f67f0920196b22e0fe950472"),
+];
+
+export const allProducts = [...parsleyProducts, ...radianceProducts, ...extendedProducts];
 
 export const journalPosts = [
   { id: "mineral-vs-chemical-sunscreens", category: "Skin Concierge", title: "Distinguishing Mineral Sunscreens from Chemical Sunscreens", image: asset("7a79aee83d06c7726302e75344688647dab26790") },

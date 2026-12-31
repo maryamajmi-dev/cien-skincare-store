@@ -104,10 +104,9 @@ export function Header() {
             tabIndex={-1}
             aria-label="Close shop menu"
             onClick={() => setShopOpen(false)}
-            className="fixed inset-0 hidden cursor-default lg:block"
-            style={{ top: "100%" }}
+            className="absolute inset-x-0 top-full z-0 hidden h-screen cursor-default lg:block"
           />
-          <div className="absolute inset-x-0 top-full hidden max-h-[calc(100vh-81px)] overflow-y-auto border-t border-foreground bg-background lg:flex">
+          <div className="absolute inset-x-0 top-full z-10 hidden max-h-[calc(100vh-81px)] overflow-y-auto border-t border-foreground bg-background lg:flex">
             <div className="grid min-h-[637px] flex-1 grid-cols-4 content-start gap-x-4 px-10 pb-12 pt-[89px]">
               {shopMenu.map((group) => (
                 <div key={group.title}>

@@ -131,7 +131,7 @@ export default function Index() {
                 )}
               </div>
               <div className="space-y-1.5">
-                <p className="text-[13px] uppercase tracking-[0.02em] text-sand-400">{post.category}</p>
+                <p className="text-[13px] uppercase tracking-[0.02em] text-[#737268]">{post.category}</p>
                 <h3 className="font-bold tracking-[-0.02em]">{post.title}</h3>
               </div>
               <ArrowLink to={`/journal/${post.id}`}>Read More</ArrowLink>
